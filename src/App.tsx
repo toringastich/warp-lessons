@@ -31,7 +31,12 @@ export default function App() {
         ))}
       </main>
       <footer className="home-footer">
-        <span>Part of the Warp family · free, no accounts, runs in your browser</span>
+        <span>
+          From <a href="https://secantlabs.org/">Secant Labs</a>, who also make{" "}
+          <a href="https://warp.us.com">Warp</a> and{" "}
+          <a href="https://secantlabs.org/flux/">Flux</a> · free, no accounts,
+          runs in your browser
+        </span>
         <a href="https://github.com/toringastich/warp-lessons">GitHub</a>
       </footer>
     </div>

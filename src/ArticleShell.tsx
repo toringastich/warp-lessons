@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-const TTS_AVAILABLE = "speechSynthesis" in window;
+const TTS_AVAILABLE =
+  typeof window !== "undefined" && "speechSynthesis" in window;
 
 /**
  * The article page frame: masthead, title block, reading column, footer.
@@ -25,6 +26,11 @@ export default function ArticleShell({
   const bodyRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  // The prerendered page can't know whether this browser can speak, so the
+  // Listen button arrives after mount. Rendering it straight away would make
+  // the first client render disagree with the HTML it is adopting.
+  const [canSpeak, setCanSpeak] = useState(false);
+  useEffect(() => setCanSpeak(TTS_AVAILABLE), []);
 
   const stop = () => {
     audioRef.current?.pause();
@@ -83,7 +89,7 @@ export default function ArticleShell({
           <p className="article-subtitle">{subtitle}</p>
           <div className="article-meta">
             <span>Torin Gastich · {date}</span>
-            {(audioUrl || TTS_AVAILABLE) && (
+            {(audioUrl || canSpeak) && (
               <button
                 className={"listen-btn" + (playing ? " on" : "")}
                 title={playing ? "Stop narration" : "Listen to this article"}
@@ -102,7 +108,9 @@ export default function ArticleShell({
       <footer className="article-footer">
         <a href={base}>← All lessons</a>
         <span>
-          Built on <a href="https://warp.us.com">Warp</a> · free, no accounts
+          Built on <a href="https://warp.us.com">Warp</a> · see also{" "}
+          <a href="https://secantlabs.org/flux/">Flux</a>, for vector fields ·
+          from <a href="https://secantlabs.org/">Secant Labs</a>
         </span>
       </footer>
     </div>

@@ -39,6 +39,15 @@ npm run build
 
 Pushes to `main` deploy to GitHub Pages.
 
+## Search and link previews
+
+The build renders every article into its HTML (`scripts/prerender.mjs`) and
+writes `sitemap.xml`, so crawlers that skip JavaScript can read the text. React
+then hydrates that HTML, so a component's first render must not depend on the
+browser. Preview tags come from each page's `<title>` and description
+(`vite.config.ts`). A new article also needs an entry in `scripts/cards.mjs`,
+then `npm run cards` and committing the image.
+
 ## Copyright (c) 2026 Secant Labs. All rights reserved.
 
 This software is proprietary. No license, express or implied, is granted

@@ -1,10 +1,9 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
 import App from "./App";
+import { mount } from "./mount";
 import "./styles.css";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+export const page = (
+  <App />
 );
+
+mount(page);
