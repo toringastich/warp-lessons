@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Cross Product — Warp Lessons</title>
+    <meta
+      name="description"
+      content="A vector that measures a parallelogram: an interactive article on the cross product in 3D, with live scenes built on Warp."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▦</text></svg>" />
+
+    <!-- Google Analytics (GA4). Skipped when embedded in an iframe, so Warp
+         scenes embedded in lessons don't inflate pageviews; skipped on
+         localhost so dev work never pollutes the numbers. -->
+    <script>
+      if (window.self === window.top && location.hostname !== "localhost") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-VF903BH0WX";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-VF903BH0WX");
+      }
+    </script>
+    <script type="module" crossorigin src="/warp-lessons/assets/cross-product-PvzmX1Ug.js"></script>
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/styles-BUOdnHv2.js">
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/WarpEmbed-hNifFKO5.js">
+    <link rel="stylesheet" crossorigin href="/warp-lessons/assets/styles-DRGnmnYN.css">
+    <link rel="canonical" href="https://toringastich.github.io/warp-lessons/cross-product/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Warp Lessons">
+    <meta property="og:url" content="https://toringastich.github.io/warp-lessons/cross-product/">
+    <meta property="og:title" content="The Cross Product — Warp Lessons">
+    <meta property="og:description" content="A vector that measures a parallelogram: an interactive article on the cross product in 3D, with live scenes built on Warp.">
+    <meta property="og:image" content="https://toringastich.github.io/warp-lessons/cards/cross-product.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Cross Product — Warp Lessons">
+    <meta name="twitter:description" content="A vector that measures a parallelogram: an interactive article on the cross product in 3D, with live scenes built on Warp.">
+    <meta name="twitter:image" content="https://toringastich.github.io/warp-lessons/cards/cross-product.png">
+  </head>
+  <body>
+    <div id="root"><div class="article-page"><header class="masthead"><a class="brand" href="/warp-lessons/"><span class="brand-mark">▦</span><span class="brand-name">Warp Lessons</span></a><a class="masthead-link" href="https://warp.us.com">Open the sandbox →</a></header><article class="article"><header class="article-head"><h1>The Cross Product</h1><p class="article-subtitle">A vector that measures a parallelogram — in 3D</p><div class="article-meta"><span>Torin Gastich · <!-- -->Summer 2026</span></div></header><div class="article-body">
+<p>The cross product is usually introduced as a formula: the determinant of a
+peculiar matrix with î, ĵ and k̂ written across the top row. The formula is
+correct, and it computes the right thing. It is also close to the least
+illuminating available answer to the question the cross product exists to
+answer — which is a question about a shape.</p>
+<h2>Two vectors span a parallelogram</h2>
+<p>Here are <code>v = (2, 1, 0)</code> and <code>w = (−1, 2, 0)</code>, both lying flat in the xy-plane.
+Any two vectors drawn from the same point span a parallelogram, and the shaded
+patch between these two is theirs. Drag inside the panel to orbit the scene and
+look at the patch from a few angles.</p>
+<figure class="embed"><div class="embed-stage" style="height:480px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiM2QiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoidiIsIm4iOiJ2IiwiYyI6WyIyIiwiMSIsIjAiXSwic2giOnRydWV9LHsiayI6InYiLCJuIjoidyIsImMiOlsiLTEiLCIyIiwiMCJdLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>There are two things worth measuring about that patch, and between them they
+exhaust what there is to say about it: <strong>how big it is, and which way it faces.</strong>
+Its area, and the plane it lies in.</p>
+<p>The area is a single number, so that half is easy to record. The plane is more
+awkward — a plane in three dimensions is not the sort of thing you write down as
+one quantity. But there is a way around it. Rather than describing the plane,
+describe the one direction <em>perpendicular</em> to it. A single perpendicular
+direction pins a plane down completely, and a direction is just a vector.</p>
+<p>So we want to package two facts, an area and a perpendicular direction, into one
+object. A vector will take both: let its length be the area, and let it point
+along the perpendicular.</p>
+<h2>One vector answers both</h2>
+<p>That is exactly what the cross product is. The row <code>u = cross(v, w)</code> computes
+<code>(0, 0, 5)</code>.</p>
+<figure class="embed"><div class="embed-stage" style="height:480px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiM2QiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoidiIsIm4iOiJ2IiwiYyI6WyIyIiwiMSIsIjAiXSwic2giOnRydWV9LHsiayI6InYiLCJuIjoidyIsImMiOlsiLTEiLCIyIiwiMCJdLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJ1ID0gY3Jvc3ModiwgdykiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJub3JtKHUpIiwic2giOnRydWV9XSwiYWN0aXZlIjpudWxsfX0" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>It points straight up — perpendicular to <code>v</code>, perpendicular to <code>w</code>, and so
+perpendicular to the whole patch. That is the &quot;which way does it face&quot; half. And
+<code>norm(u)</code> reads 5, which is precisely the parallelogram&#x27;s area. That is the &quot;how
+big is it&quot; half. One vector, both answers, exactly as we asked.</p>
+<p>The direction carries one further convention, because &quot;perpendicular&quot; leaves two
+choices: up and down. The cross product settles it by the right-hand rule. Curl
+the fingers of your right hand from <code>v</code> toward <code>w</code>, and your thumb points along
+<code>u</code>. This is worth testing — swap the two arguments, so the row reads
+<code>cross(w, v)</code>, and <code>u</code> turns to point the other way. The patch has not changed;
+you are simply reading it from the other side.</p>
+<h2>It follows the parallelogram</h2>
+<p>If <code>u</code> is genuinely a description of the patch, then it should track the patch
+when the patch moves. Tilt <code>w</code> up out of the plane — change its third entry to
+<code>1</code>, so <code>w = (−1, 2, 1)</code> — and the parallelogram tilts with it.</p>
+<figure class="embed"><div class="embed-stage" style="height:480px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiM2QiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoidiIsIm4iOiJ2IiwiYyI6WyIyIiwiMSIsIjAiXSwic2giOnRydWV9LHsiayI6InYiLCJuIjoidyIsImMiOlsiLTEiLCIyIiwiMSJdLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJ1ID0gY3Jvc3ModiwgdykiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJkb3QodiwgdSkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p><code>u</code> has become <code>(1, −2, 5)</code>, leaning over by exactly enough to stay
+perpendicular. The row <code>dot(v, u)</code> reads 0, and a dot product of zero is
+precisely the statement that two vectors meet at a right angle, so that row is a
+receipt: perpendicularity is not a lucky feature of the first example, it is
+built into what the cross product computes.</p>
+<p>Keep editing <code>w</code>&#x27;s entries and watch both facts survive. <code>u</code> stays perpendicular
+to the patch, and its length stays equal to the patch&#x27;s area.</p>
+<h2>When the parallelogram disappears</h2>
+<p>One case is left, and it turns out to give the cross product a second job.</p>
+<p>Swing <code>w</code> around until it points nearly the same way as <code>v</code>. The parallelogram
+grows thinner as you go, because you are closing the angle between its two
+sides. In the panel below the two vectors are about four degrees apart and the
+patch is a splinter: <code>norm(u)</code> has fallen to 0.8.</p>
+<figure class="embed"><div class="embed-stage" style="height:480px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiM2QiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoidiIsIm4iOiJ2IiwiYyI6WyIyIiwiMSIsIjAiXSwic2giOnRydWV9LHsiayI6InYiLCJuIjoidyIsImMiOlsiNCIsIjIuNCIsIjAiXSwic2giOnRydWV9LHsiayI6ImUiLCJzIjoidSA9IGNyb3NzKHYsIHcpIiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoibm9ybSh1KSIsInNoIjp0cnVlfV0sImFjdGl2ZSI6bnVsbH19" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>Now make them exactly parallel. <code>w</code> reads <code>(4, 2.4, 0)</code>; change the <code>2.4</code> to
+<code>2</code> and <code>w</code> becomes exactly twice <code>v</code>. The patch loses its last scrap of area,
+and <code>u</code> becomes the zero vector — it vanishes from the scene altogether, because
+there is no longer a plane for it to be perpendicular to.</p>
+<p>That is more useful than it may appear. <code>cross(v, w) = 0</code> is a test, and what it
+tests is whether two vectors lie along the same line. It also explains the
+formula for the length, which I have been quietly relying on. The area of a
+parallelogram is base times height, and for these two sides that comes to
+|v||w|sinθ, where θ is the angle between them. As θ closes to zero the sine goes
+with it, and so does the area, and so does <code>u</code>. When θ is a right angle the sine
+is 1 and the area is simply |v||w|.</p>
+<h2>Now it&#x27;s yours</h2>
+<p>A blank copy of Warp, in 3D. Add two vectors from the <strong>+</strong> menu and type
+<code>cross(v, w)</code> into an expression row.</p>
+<p>Some things worth going after:</p>
+<ul>
+<li>Cross two perpendicular unit vectors — <code>(1, 0, 0)</code> and <code>(0, 1, 0)</code>. The area
+is exactly 1, and the answer is the third axis. That is where the familiar
+î × ĵ = k̂ comes from, and it is a special case rather than a definition.</li>
+<li>Put <code>cross(v, w)</code> and <code>cross(w, v)</code> in two rows at once and compare them. Same
+length, opposite direction.</li>
+<li>Double the length of <code>v</code> and watch what the area does. Then double both <code>v</code>
+and <code>w</code> and watch it again.</li>
+<li>Add a third vector and compute <code>dot(u, cross(v, w))</code>. That number is the
+volume of the box the three of them span, and it is zero exactly when all
+three lie in one common plane — the three-dimensional echo of a parallelogram
+with no area.</li>
+</ul>
+<p>The cross product, in the end, is a parallelogram packaged as a vector.</p>
+<figure class="embed"><div class="embed-stage" style="height:560px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiM2QiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p class="article-cta"><a href="https://warp.us.com">Open the full sandbox →</a></p></div></article><footer class="article-footer"><a href="/warp-lessons/">← All lessons</a><span>Built on <a href="https://warp.us.com">Warp</a> · see also<!-- --> <a href="https://secantlabs.org/flux/">Flux</a>, for vector fields · from <a href="https://secantlabs.org/">Secant Labs</a></span></footer></div></div>
+  </body>
+</html>

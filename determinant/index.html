@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Determinant — Warp Lessons</title>
+    <meta
+      name="description"
+      content="The one number that measures everything: an interactive article on the determinant as area, volume, orientation, and invertibility — built on Warp."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▦</text></svg>" />
+
+    <!-- Google Analytics (GA4). Skipped when embedded in an iframe, so Warp
+         scenes embedded in lessons don't inflate pageviews; skipped on
+         localhost so dev work never pollutes the numbers. -->
+    <script>
+      if (window.self === window.top && location.hostname !== "localhost") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-VF903BH0WX";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-VF903BH0WX");
+      }
+    </script>
+    <script type="module" crossorigin src="/warp-lessons/assets/determinant-BUr-yvay.js"></script>
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/styles-BUOdnHv2.js">
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/WarpEmbed-hNifFKO5.js">
+    <link rel="stylesheet" crossorigin href="/warp-lessons/assets/styles-DRGnmnYN.css">
+    <link rel="canonical" href="https://toringastich.github.io/warp-lessons/determinant/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Warp Lessons">
+    <meta property="og:url" content="https://toringastich.github.io/warp-lessons/determinant/">
+    <meta property="og:title" content="The Determinant — Warp Lessons">
+    <meta property="og:description" content="The one number that measures everything: an interactive article on the determinant as area, volume, orientation, and invertibility — built on Warp.">
+    <meta property="og:image" content="https://toringastich.github.io/warp-lessons/cards/determinant.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Determinant — Warp Lessons">
+    <meta name="twitter:description" content="The one number that measures everything: an interactive article on the determinant as area, volume, orientation, and invertibility — built on Warp.">
+    <meta name="twitter:image" content="https://toringastich.github.io/warp-lessons/cards/determinant.png">
+  </head>
+  <body>
+    <div id="root"><div class="article-page"><header class="masthead"><a class="brand" href="/warp-lessons/"><span class="brand-mark">▦</span><span class="brand-name">Warp Lessons</span></a><a class="masthead-link" href="https://warp.us.com">Open the sandbox →</a></header><article class="article"><header class="article-head"><h1>The Determinant</h1><p class="article-subtitle">The number that measures a matrix</p><div class="article-meta"><span>Torin Gastich · <!-- -->Summer 2026</span></div></header><div class="article-body">
+<p>A 2×2 matrix is four numbers. It is also a linear transformation: each column
+is a vector, and the two of them together warp the gridlines of the plane.</p>
+<p>Out of those four numbers one can build a fifth, called the determinant, and
+this fifth number answers a surprising spread of questions. Whether the
+transformation stretches space or shrinks it. Whether it turns space over.
+Whether it flattens space onto a line. Whether it can be undone. That is a
+great deal to ask of one number, and the reason one number can manage it is
+that the four questions are not really four questions. Seeing why is the point
+of this piece.</p>
+<p>My name is Torin, and I just graduated from high school. In my senior calculus
+class we used determinants mostly for symbol-pushing — a formula to apply, a
+means to an end. Then 3Blue1Brown&#x27;s videos showed me that a determinant is a
+piece of geometry rather than a piece of arithmetic, and I wanted somewhere to
+handle that geometry directly, the way you handle a function in Desmos. That is
+why I built Warp, and why I am teaching with it here.</p>
+<p>Every diagram below is a live copy of Warp. You can type into all of them, and
+you will get considerably more out of this if you do.</p>
+<h2>The one number is an area</h2>
+<p>Start in the plane. A matrix takes the unit square — one unit wide, one unit
+tall, area exactly 1 — and carries it to a parallelogram. In the panel below
+<code>M</code> is doing precisely that: the shaded patch is where the unit square has
+landed, and the row beneath it reports <code>det(M)</code>, which to start reads 6.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIzIiwiMSIsIjAiLCIyIl19LHsiayI6ImUiLCJzIjoiZGV0KE0pIiwic2giOnRydWV9XSwiYWN0aXZlIjowfSwiZDMiOnsicm93cyI6W3siayI6ImUiLCJzIjoiIiwic2giOnRydWV9XSwiYWN0aXZlIjpudWxsfX0" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>The square we began with had area 1, and the parallelogram it became has area
+6. So <code>det(M)</code> is not merely <em>associated</em> with that area — it is that area. And
+because the square started at area 1, the same number is also a <em>factor</em>:
+whatever region you hand this transformation, it comes back six times larger.
+That is the whole content of the determinant. <strong>It is the factor by which a
+transformation scales area.</strong></p>
+<p>This is worth confirming rather than believing. Click any entry of <code>M</code> and type
+something else. The patch shears or stretches, and <code>det(M)</code> moves with it. Try
+for a matrix with a small determinant, then one with a large determinant, and
+watch the patch shrink and swell to match.</p>
+<h2>Zero, and the far side of zero</h2>
+<p>If the determinant is an area, then we ought to ask what it would mean for the
+determinant to be zero. An area of zero is a region with no interior —
+something crushed perfectly flat.</p>
+<p>The matrix in the next panel has determinant −1, and its play button walks the
+transformation gradually from where it starts to where it finishes. Watch the
+grid on the way. You can replay it as often as you like, or drag the slider and
+stop anywhere in the middle.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIwIiwiMSIsIjEiLCIwIl19LHsiayI6ImUiLCJzIjoiZGV0KE0pIiwic2giOnRydWV9XSwiYWN0aXZlIjowfSwiZDMiOnsicm93cyI6W3siayI6ImUiLCJzIjoiIiwic2giOnRydWV9XSwiYWN0aXZlIjpudWxsfX0" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>Halfway through, the entire grid thins to a single line. That is the instant the
+determinant passes through zero: the plane has been flattened onto one
+dimension, and every region in it has been left with no area at all. Carry on
+and space reopens on the far side, mirror-reversed.</p>
+<p>Which gives us the second thing the determinant knows, and it arrives for free
+with the first. A negative area is a peculiar object if you think of area as a
+quantity, and a perfectly sensible one if you think of it as area <em>together
+with an orientation</em>. A positive determinant leaves space oriented the way it
+was. A negative one turns space over, the way a mirror exchanges left and
+right. Zero is the knife-edge between them, where space has been squeezed hard
+enough to lose a dimension. The size of the determinant tells you how much the
+area changed; its sign tells you whether space was turned over on the way.
+Retype the matrix and play it again — some transformations turn space over and
+some don&#x27;t.</p>
+<h2>In three dimensions it is a volume</h2>
+<p>None of that was special to the plane. In three dimensions the unit square
+becomes the unit <em>cube</em>, area becomes volume, and the determinant becomes the
+factor by which volume is scaled. Nothing else about the argument changes.</p>
+<figure class="embed"><div class="embed-stage" style="height:520px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiM2QiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIyIiwiMSIsIjAiLCIwIiwiMSIsIjEiLCIwIiwiMCIsIjEiXX0seyJrIjoiZSIsInMiOiJkZXQoTSkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjB9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>Drag inside the panel to orbit the scene. The cube of volume 1 has landed as a
+slanted box — a parallelepiped — and its volume is what <code>det(M)</code> reports, which
+begins at 2. A determinant of zero here would mean that box had been crushed
+flat onto a plane, or a line, or a single point: volume gone.</p>
+<p>Change the entries, press play, and watch the box and its volume move together.
+It is the same idea as before, with one more direction to move in.</p>
+<h2>Why det(A·B) = det(A) · det(B)</h2>
+<p>Here is a fact that looks like algebra and is really geometry. Apply one
+transformation and then apply another. The first scales area by its
+determinant; the second scales whatever it is handed by <em>its</em> determinant. Two
+scalings applied in turn simply multiply. So the determinant of the combined
+transformation has no choice but to be the product of the two.</p>
+<p>That argument is already complete. What I would rather do than defend it is let
+you watch it happen.</p>
+<figure class="embed"><div class="embed-stage" style="height:520px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIyIiwiMSIsIjAiLCIxIl19LHsiayI6Im0iLCJuIjoiTiIsImMiOlsiMSIsIjAiLCIxIiwiMyJdfSx7ImsiOiJlIiwicyI6IkMgPSBNwrdOIiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiZGV0KE0pIiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiZGV0KE4pIiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiZGV0KEMpIiwic2giOnRydWV9XSwiYWN0aXZlIjoyfSwiZDMiOnsicm93cyI6W3siayI6ImUiLCJzIjoiIiwic2giOnRydWV9XSwiYWN0aXZlIjpudWxsfX0" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>The panel above has three rows: <code>M</code>, <code>N</code>, and their product <code>C = M·N</code>. <code>C</code> is
+the single transformation you get by doing <code>N</code> first and <code>M</code> second, and its
+play button walks through that combination one factor at a time — first <code>N</code>
+warps space, scaling area by its determinant, then <code>M</code> lands on top of the
+result, scaling by its own. To start, <code>det(M)</code> is 2, <code>det(N)</code> is 3, and
+<code>det(C)</code> is 6.</p>
+<p>To take the product apart, click the small circle to the left of <code>M</code>, or of
+<code>N</code>. That makes just the one matrix warp space, so you can read its determinant
+on its own; clicking back on <code>C</code> puts them together again. However you
+rearrange the numbers, the determinant of the product is the two determinants
+multiplied, and being able to watch that hold for anything you type is a more
+convincing kind of proof than a page of algebra. If you want a harder case, the
+plus button will add a third matrix to fold into the product.</p>
+<h2>When can a matrix be undone?</h2>
+<p>Now the question this piece has been circling. A transformation can be undone
+when every landing spot came from exactly one starting point, since only then is
+there something unambiguous to go back to.</p>
+<p>Consider what a determinant of zero does to that requirement.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIyIiwiMSIsIjQiLCIyIl19LHsiayI6ImUiLCJzIjoiZGV0KE0pIiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiaW52KE0pIiwic2giOnRydWV9XSwiYWN0aXZlIjowfSwiZDMiOnsicm93cyI6W3siayI6ImUiLCJzIjoiIiwic2giOnRydWV9XSwiYWN0aXZlIjpudWxsfX0" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>In the panel <code>det(M)</code> is 0 and the grid has collapsed onto a single line. Pick
+any point on that line. A whole line&#x27;s worth of starting points has been mapped
+onto it, stacked one on top of another, and nothing in the picture distinguishes
+them from each other. Which one did you come from? The question has no answer,
+because the information that would have answered it was destroyed in the
+flattening. The row <code>inv(M)</code> says as much outright: not invertible.</p>
+<p>So a matrix can be undone exactly when its determinant is not zero. I would
+rather you didn&#x27;t file that away as a rule. A determinant of zero means space
+was flattened; flattening loses information; lost information cannot be
+recovered. Each of those steps is unremarkable on its own, and together they
+are the entire reason. Nudge an entry so the determinant leaves zero, and watch
+<code>inv(M)</code> come back to life.</p>
+<p>Notice, too, that we have now answered all four of the questions from the
+opening with the same number — because, as promised, they were never four
+questions. How much does a transformation scale area? The determinant. Does it
+turn space over? The sign of the determinant. Does it flatten space? The
+determinant is zero. Can it be undone? The determinant is not zero.</p>
+<h2>Now it&#x27;s yours</h2>
+<p>A blank copy of Warp. Add a matrix from the <strong>+</strong> menu, type <code>det(M)</code> into an
+expression row, and see what you can find out. If Warp is new to you, the
+<strong>Tutorial</strong> button gives a short tour.</p>
+<p>A few things worth going after:</p>
+<ul>
+<li>A matrix with determinant exactly 1 that isn&#x27;t the identity. A shear will do
+it: every vector moves, and no area changes at all, which is worth sitting
+with for a moment.</li>
+<li>A matrix with determinant 0 in which none of the four entries is 0. Flatness
+is a relationship between the columns, not a property of any single number.</li>
+<li>Push a determinant below zero and scrub the slider slowly through the middle,
+to catch the moment the grid passes through flat.</li>
+<li>Switch to 3D and hunt for a <code>3×3</code> matrix whose determinant is zero — the
+instant the box goes flat. Then ask <code>inv(M)</code> what it makes of it.</li>
+</ul>
+<figure class="embed"><div class="embed-stage" style="height:560px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/?tutorial=1#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p class="article-cta"><a href="https://warp.us.com">Open the full sandbox →</a></p></div></article><footer class="article-footer"><a href="/warp-lessons/">← All lessons</a><span>Built on <a href="https://warp.us.com">Warp</a> · see also<!-- --> <a href="https://secantlabs.org/flux/">Flux</a>, for vector fields · from <a href="https://secantlabs.org/">Secant Labs</a></span></footer></div></div>
+  </body>
+</html>

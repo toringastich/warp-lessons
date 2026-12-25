@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eigenvectors — Warp Lessons</title>
+    <meta
+      name="description"
+      content="The vectors that refuse to turn: an interactive article on eigenvectors, with live scenes you can play with, built on Warp."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▦</text></svg>" />
+
+    <!-- Google Analytics (GA4). Skipped when embedded in an iframe, so Warp
+         scenes embedded in lessons don't inflate pageviews; skipped on
+         localhost so dev work never pollutes the numbers. -->
+    <script>
+      if (window.self === window.top && location.hostname !== "localhost") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-VF903BH0WX";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-VF903BH0WX");
+      }
+    </script>
+    <script type="module" crossorigin src="/warp-lessons/assets/eigenvectors-DLFdEspX.js"></script>
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/styles-BUOdnHv2.js">
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/WarpEmbed-hNifFKO5.js">
+    <link rel="stylesheet" crossorigin href="/warp-lessons/assets/styles-DRGnmnYN.css">
+    <link rel="canonical" href="https://toringastich.github.io/warp-lessons/eigenvectors/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Warp Lessons">
+    <meta property="og:url" content="https://toringastich.github.io/warp-lessons/eigenvectors/">
+    <meta property="og:title" content="Eigenvectors — Warp Lessons">
+    <meta property="og:description" content="The vectors that refuse to turn: an interactive article on eigenvectors, with live scenes you can play with, built on Warp.">
+    <meta property="og:image" content="https://toringastich.github.io/warp-lessons/cards/eigenvectors.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Eigenvectors — Warp Lessons">
+    <meta name="twitter:description" content="The vectors that refuse to turn: an interactive article on eigenvectors, with live scenes you can play with, built on Warp.">
+    <meta name="twitter:image" content="https://toringastich.github.io/warp-lessons/cards/eigenvectors.png">
+  </head>
+  <body>
+    <div id="root"><div class="article-page"><header class="masthead"><a class="brand" href="/warp-lessons/"><span class="brand-mark">▦</span><span class="brand-name">Warp Lessons</span></a><a class="masthead-link" href="https://warp.us.com">Open the sandbox →</a></header><article class="article"><header class="article-head"><h1>Eigenvectors</h1><p class="article-subtitle">The vectors that refuse to turn</p><div class="article-meta"><span>Torin Gastich · <!-- -->Summer 2026</span></div></header><div class="article-body">
+<p>The definition of an eigenvector fits on a single line. A vector <code>v</code> is an
+eigenvector of a matrix <code>M</code> when <code>M·v = λv</code> for some number λ.</p>
+<p>As definitions go that one is admirably compact, and it is also very nearly
+opaque, because it manages to hide the only thing worth knowing: what these
+vectors <em>are</em>. So we will not start from the definition. We will start by
+watching a matrix push the plane around, and see whether anything survives.</p>
+<h2>A matrix moves every vector</h2>
+<p>Here is a matrix <code>M</code> and what it does to the plane. The grid is not decoration —
+it <em>is</em> space, and <code>M</code> is warping all of it at once. The vector <code>v = (1, 0)</code> has
+been put in to ride along. Press play on the matrix row and watch where it ends
+up.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIyIiwiMSIsIjEiLCIyIl19LHsiayI6InYiLCJuIjoidiIsImMiOlsiMSIsIjAiXSwic2giOnRydWV9XSwiYWN0aXZlIjowfSwiZDMiOnsicm93cyI6W3siayI6ImUiLCJzIjoiIiwic2giOnRydWV9XSwiYWN0aXZlIjpudWxsfX0" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p><code>v</code> began pointing due east and it finishes pointing somewhere else. That is
+unremarkable, and it is also the general case: hand a matrix a direction and you
+get a different direction back. Edit <code>v</code>&#x27;s entries and play it again, and again,
+and the same thing keeps happening. A matrix moves everything.</p>
+<p>Almost everything.</p>
+<h2>The directions that survive</h2>
+<p>Asking for <code>eigen(M)</code> asks Warp for the exceptions. It draws two dashed lines
+through the origin, and at first glance they are two lines among infinitely
+many.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIyIiwiMSIsIjEiLCIyIl19LHsiayI6InYiLCJuIjoidiIsImMiOlsiMSIsIjAiXSwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiZWlnZW4oTSkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjB9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>They are not. Of all the lines through the origin — and there is one for every
+direction you could pick — those two are the only ones this particular warp
+leaves where they are. A vector lying along one of them does not get turned when
+<code>M</code> is applied. It only gets longer or shorter, by a factor Warp labels λ.</p>
+<p>Play the animation and keep your eye on the orange and purple arrows. Space
+swirls around them, and they stay on their lines and change length. Those two
+directions are the <strong>eigenvectors</strong> of <code>M</code>, and the two factors are its
+<strong>eigenvalues</strong>.</p>
+<p>Which means the definition we started with is now a description rather than a
+rule. <code>M·v = λv</code> says that applying <code>M</code> to <code>v</code> has the same effect as scaling
+<code>v</code> by some number — and &quot;the same effect as scaling&quot; is exactly what it means
+for a vector not to be turned.</p>
+<h2>Check it with your own vector</h2>
+<p>There is no need to take the dashed lines&#x27; word for any of this. Here <code>v = (1, 1)</code>
+sits exactly on one of them, and the row <code>u = M·v</code> computes where it lands:
+<code>(3, 3)</code>. The same direction, three times as long. So λ = 3, in the flesh.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIyIiwiMSIsIjEiLCIyIl19LHsiayI6InYiLCJuIjoidiIsImMiOlsiMSIsIjEiXSwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiZWlnZW4oTSkiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJ1ID0gTcK3diIsInNoIjp0cnVlfV0sImFjdGl2ZSI6MH0sImQzIjp7InJvd3MiOlt7ImsiOiJlIiwicyI6IiIsInNoIjp0cnVlfV0sImFjdGl2ZSI6bnVsbH19" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>Now push <code>v</code> off the line — change its second entry to <code>0.2</code> — and look at where
+<code>u</code> goes. It is no longer parallel to <code>v</code>, which we expected. What is worth
+noticing is <em>which way</em> it isn&#x27;t parallel: <code>u</code> has been dragged back towards the
+eigen-line. <code>v</code> was sitting about 34° away from that line and <code>u</code> comes out only
+about 12° away.</p>
+<p>There is a tidy reason. Split <code>v</code> into the part lying along the eigen-line and
+the part sticking out sideways. <code>M</code> triples the first part, being the λ = 3
+direction, and leaves the second part exactly as it was, being the λ = 1
+direction. The sideways part therefore ends up three times smaller <em>relative</em> to
+the along-the-line part than it started, which is to say <code>u</code> is three times
+closer to the line than <code>v</code> was. Put <code>v</code> back on the line and the sideways part
+is zero, three times zero is still zero, and <code>u</code> lies along <code>v</code> again.</p>
+<p>So the two eigen-lines are not merely curiosities that survive the warp. They
+organise what happens to everything else. Hold on to that; it is the whole of
+the last section.</p>
+<p>And everything else in this corner of the subject — the characteristic
+polynomial, <code>det(M − λI) = 0</code>, the algebra you will grind through on a problem
+set — is bookkeeping for <em>finding</em> these two lines. The lines are the content.</p>
+<h2>When nothing survives</h2>
+<p>That last section quietly assumed something we ought to check. We found two
+special lines. Must there always be two? Must there be any at all?</p>
+<p>Think about what an eigen-line asks for: a direction the transformation declines
+to turn. Then think about a rotation, whose entire job is to turn every
+direction there is.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIwLjYiLCItMC44IiwiMC44IiwiMC42Il19LHsiayI6InYiLCJuIjoidiIsImMiOlsiMSIsIjAiXSwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiZWlnZW4oTSkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjB9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>The matrix in this panel rotates the plane by about 53°, and <code>eigen(M)</code> reports
+no lines whatsoever — only a complex pair, λ = 0.6 ± 0.8i, and a note that there
+are no real eigenvectors. Nothing has gone wrong with the matrix. It simply has
+no direction that survives, because turning every direction is precisely what it
+does. Press play and watch <code>v</code> sweep around; there is nowhere it could have
+stopped.</p>
+<p>So eigenvectors are not guaranteed, and their number is part of what a matrix
+tells you about itself. A rotation has none. Type a shear into <code>M</code> — <code>1</code>, <code>1</code>,
+<code>0</code>, <code>1</code> — and exactly one line survives instead of two, with a repeated
+eigenvalue. Type the identity, which moves nothing at all, and <em>every</em> direction
+survives.</p>
+<h2>Why the lines are worth finding</h2>
+<p>So far this is a fact about a matrix. Here is why anyone goes looking for it.</p>
+<p>Suppose you apply the same matrix over and over, which is what happens whenever
+a matrix describes one step of some process and you want to know where the
+process ends up after many steps. In general that is a lot of arithmetic. On an
+eigen-line it is no arithmetic at all: applying <code>M</code> multiplies the length by λ,
+so applying it three times multiplies the length by λ³, and there is nothing
+else to work out.</p>
+<p>The panel below has an <code>M</code> whose eigenvalues are 1.5 and 0.5, together with
+<code>C = M·M·M</code> — the single matrix that applies <code>M</code> three times. Before you press
+play, work out what ought to happen to each of the two eigen-arrows.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIxIiwiMC41IiwiMC41IiwiMSJdfSx7ImsiOiJlIiwicyI6ImVpZ2VuKE0pIiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiQyA9IE3Ct03Ct00iLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjIsImciOnRydWV9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>The orange arrow, on the λ = 1.5 line, has grown by 1.5³, which is about 3.4.
+The purple one, on the λ = 0.5 line, has shrunk by 0.5³ = 0.125 and is now a
+stub near the origin. Neither has left its line, which we already knew it
+wouldn&#x27;t.</p>
+<p>The part worth keeping is what happened to the gridlines. They have piled up
+along the orange line — which is the same effect you saw one section ago, when a
+single application dragged <code>u</code> three times closer to the eigen-line, now applied
+three times over. Each round divides the sideways part by three again, and after
+enough rounds there is essentially nothing left of it. Repeated application
+squashes the whole plane toward whichever eigen-direction has the largest λ,
+because that direction outgrows every other one, and the ratio of the two
+eigenvalues sets how fast it happens.</p>
+<p>That is the practical reason eigenvectors are worth finding. They are the
+directions in which repeated application is nothing more than repeated
+multiplication, and the largest eigenvalue is the one that eventually wins.</p>
+<h2>Now it&#x27;s yours</h2>
+<p>A blank copy of Warp. Add a matrix from the <strong>+</strong> menu, then type <code>eigen(M)</code>
+into an expression row. If Warp is new to you, the <strong>Tutorial</strong> button gives a
+short tour.</p>
+<p>Some things worth going after:</p>
+<ul>
+<li>A matrix with a <strong>negative</strong> eigenvalue. The line survives, so vectors on it
+aren&#x27;t turned aside — but they come back pointing the other way along it.
+Reconcile that with &quot;not turned&quot; until it sits comfortably.</li>
+<li>A matrix with an eigenvalue of exactly <strong>0</strong>. That eigen-line is where space
+gets crushed to nothing. Add <code>det(M)</code> and <code>inv(M)</code> and see whether they agree
+with you about what has happened.</li>
+<li>A matrix whose two eigenvalues are <strong>equal</strong> without it being a multiple of
+the identity. One line survives where you might have expected two.</li>
+<li>Take any matrix, build <code>C = M·M·M·M</code>, and see how nearly its gridlines fall
+onto the dominant eigen-line. Then try it with a matrix whose two eigenvalues
+are close in size, and watch the effect weaken.</li>
+</ul>
+<figure class="embed"><div class="embed-stage" style="height:560px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/?tutorial=1#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p class="article-cta"><a href="https://warp.us.com">Open the full sandbox →</a></p></div></article><footer class="article-footer"><a href="/warp-lessons/">← All lessons</a><span>Built on <a href="https://warp.us.com">Warp</a> · see also<!-- --> <a href="https://secantlabs.org/flux/">Flux</a>, for vector fields · from <a href="https://secantlabs.org/">Secant Labs</a></span></footer></div></div>
+  </body>
+</html>

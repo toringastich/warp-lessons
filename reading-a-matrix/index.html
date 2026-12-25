@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading a Matrix — Warp Lessons</title>
+    <meta
+      name="description"
+      content="A 2×2 matrix looks like four arbitrary numbers, but it is really two perpendicular input directions, two stretches, and two perpendicular output directions. An interactive article built on Warp."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▦</text></svg>" />
+
+    <!-- Google Analytics (GA4). Skipped when embedded in an iframe, so Warp
+         scenes embedded in lessons don't inflate pageviews; skipped on
+         localhost so dev work never pollutes the numbers. -->
+    <script>
+      if (window.self === window.top && location.hostname !== "localhost") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-VF903BH0WX";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-VF903BH0WX");
+      }
+    </script>
+    <script type="module" crossorigin src="/warp-lessons/assets/reading-a-matrix-SS9Yyf1P.js"></script>
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/styles-BUOdnHv2.js">
+    <link rel="modulepreload" crossorigin href="/warp-lessons/assets/WarpEmbed-hNifFKO5.js">
+    <link rel="stylesheet" crossorigin href="/warp-lessons/assets/styles-DRGnmnYN.css">
+    <link rel="canonical" href="https://toringastich.github.io/warp-lessons/reading-a-matrix/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Warp Lessons">
+    <meta property="og:url" content="https://toringastich.github.io/warp-lessons/reading-a-matrix/">
+    <meta property="og:title" content="Reading a Matrix — Warp Lessons">
+    <meta property="og:description" content="A 2×2 matrix looks like four arbitrary numbers, but it is really two perpendicular input directions, two stretches, and two perpendicular output directions. An interactive article built on Warp.">
+    <meta property="og:image" content="https://toringastich.github.io/warp-lessons/cards/reading-a-matrix.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reading a Matrix — Warp Lessons">
+    <meta name="twitter:description" content="A 2×2 matrix looks like four arbitrary numbers, but it is really two perpendicular input directions, two stretches, and two perpendicular output directions. An interactive article built on Warp.">
+    <meta name="twitter:image" content="https://toringastich.github.io/warp-lessons/cards/reading-a-matrix.png">
+  </head>
+  <body>
+    <div id="root"><div class="article-page"><header class="masthead"><a class="brand" href="/warp-lessons/"><span class="brand-mark">▦</span><span class="brand-name">Warp Lessons</span></a><a class="masthead-link" href="https://warp.us.com">Open the sandbox →</a></header><article class="article"><header class="article-head"><h1>Reading a Matrix</h1><p class="article-subtitle">What a 2×2 matrix is really made of</p><div class="article-meta"><span>Torin Gastich · <!-- -->Summer 2026</span></div></header><div class="article-body">
+<p>A 2×2 matrix is four numbers in a box, and nothing about the way it is written
+suggests the four have anything to do with one another.</p>
+<blockquote>
+<p>A matrix looks like four arbitrary numbers. It is really <strong>two perpendicular
+directions going in, two amounts of stretch, and two perpendicular directions
+coming out.</strong></p>
+</blockquote>
+<p>Here is the picture that holds the whole argument — the unit circle, and where a
+matrix sends it.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIxLjYiLCIxLjEiLCItMC40IiwiMS40Il19LHsiayI6ImUiLCJzIjoiY2lyY2xlKCkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjAsImciOnRydWV9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>An ellipse. Change any entry you like and you get a <em>different</em> ellipse, but you
+get an ellipse: never a peanut, never an egg, never a shape fatter at one end than
+the other. Try for a while — the panel is yours, and the dashed outline shows
+where the circle started.</p>
+<p>Six things out of four numbers, then, and each of the six will turn out to be
+something you can point at. That refusal to be anything but an ellipse is the six
+things showing through: a matrix has so little freedom in
+what it can do to a circle precisely because all it can do to a circle is stretch
+it by two amounts along two perpendicular directions. There is nothing else in
+there to do.</p>
+<p>If you are meeting this in a linear algebra course it goes by the name <em>singular
+value decomposition</em>, and it is usually introduced from the algebra end. We won&#x27;t
+need the algebra.</p>
+<h2>Four of the six are already on the screen</h2>
+<p>Add one row, <code>svd(M)</code>, and Warp reports two numbers, σ₁ and σ₂, each with a
+direction attached.</p>
+<p>Before you look: the ellipse in front of you has a long direction and a short
+one, at right angles, with a definite length along each. Which of the six things
+would you guess σ₁ and σ₂ are?</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIxLjYiLCIxLjEiLCItMC40IiwiMS40Il19LHsiayI6ImUiLCJzIjoiY2lyY2xlKCkiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJzdmQoTSkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjAsImciOnRydWV9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>They are the <strong>two stretch amounts</strong>. σ₁ is how far the ellipse reaches along its
+long axis and σ₂ along its short one — and because the circle we started with had
+radius 1 in every direction, those two lengths <em>are</em> how much the matrix
+stretched, in each of the two directions it stretches along.</p>
+<p>That is two of the six. The arrows hand you two more: the directions those axes
+point in are the <strong>two output directions</strong>, where the stretching ends up.</p>
+<p>The last two are hiding in plain sight. Drag the animation slider back to the
+beginning and look at the same two arrows <em>before</em> the matrix touched them. They
+are a perpendicular pair of unit vectors sitting on the circle. Those are the
+<strong>two input directions</strong> — the pair this matrix picks out, keeps perpendicular,
+and stretches.</p>
+<p>So the picture was showing you all six from the start. Scrub slowly back and
+forth a few times and watch the pair swing from the input directions to the
+output directions, growing by σ₁ and σ₂ as it goes. That motion is the entire
+content of the matrix.</p>
+<p>One word in there is load-bearing, and it turns up at both ends: <em>perpendicular</em>.
+Every matrix has some perpendicular pair that it sends to another perpendicular
+pair. You have just watched that happen, and you can watch it again for any
+matrix you care to type, which is not a proof but is a good deal more convincing
+than being told. It is also the fact that makes the next-but-one section come out
+even.</p>
+<h2>These are not eigenvalues</h2>
+<p>If you have already met eigenvalues, now is the time to separate the two, because
+they are the most commonly confused pair in the subject and they answer different
+questions.</p>
+<p>Take the shear <code>[1 1; 0 1]</code>, the matrix every course reaches for, and ask it both.</p>
+<figure class="embed"><div class="embed-stage" style="height:460px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJNIiwiYyI6WyIxIiwiMSIsIjAiLCIxIl19LHsiayI6ImUiLCJzIjoiY2lyY2xlKCkiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJzdmQoTSkiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJlaWdlbihNKSIsInNoIjpmYWxzZX0seyJrIjoiZSIsInMiOiJkZXQoTSkiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjAsImciOnRydWV9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p><code>eigen(M)</code> reports λ = 1, repeated, with one surviving direction, <code>(1, 0)</code>. Read
+that literally: there is exactly one line this matrix leaves in place, and along
+that line nothing changes length at all.</p>
+<p><code>svd(M)</code> reports σ₁ = 1.618 and σ₂ = 0.618. Read that literally too: this matrix
+stretches some direction by more than half again, and squashes another to under
+two thirds.</p>
+<p>Both are true, and they are not in tension. They are answers to different
+questions:</p>
+<ul>
+<li><strong>Eigenvalues</strong> answer <em>which directions come back pointing along themselves,
+and by what factor.</em> A shear has only one such direction and doesn&#x27;t stretch
+it, so λ = 1.</li>
+<li><strong>Singular values</strong> answer <em>how much does this thing stretch, at most and at
+least.</em> A shear plainly distorts, so σ₁ &gt; 1 &gt; σ₂.</li>
+</ul>
+<p>Three more differences worth having straight. Eigenvalues can be negative, or
+complex, or absent — a rotation has no real eigenvectors whatsoever, while its
+singular values are simply 1 and 1. Singular values are lengths of ellipse axes,
+so there are always exactly two and neither is ever negative. And an
+eigen-direction comes back along its <em>own</em> line, involving one direction; a
+singular direction goes in along one line and comes out along another, involving
+two. That last difference is why our six things had to list inputs and outputs
+separately.</p>
+<p>The <code>eigen</code> row is switched off in the picture deliberately: Warp draws
+eigen-directions and singular directions from the same orange and purple, so both
+sets of arrows at once are unreadable. Click its dot if you want the eigen-line
+drawn, and notice it lies along neither σ arrow.</p>
+<p>One more thing to notice while you are here. <code>det(M)</code> reads 1, so this shear
+preserves area exactly — and σ₁ · σ₂ = 1.618 × 0.618 = 1 to match. Area is the
+product of the two stretches. A matrix can leave every area in the plane
+untouched and still distort space thoroughly.</p>
+<h2>Four numbers in, four numbers out</h2>
+<p>Now the count, which is where the word <em>secretly</em> earns its keep.</p>
+<p>We have claimed six things. A matrix has only four numbers. So the six had better
+not be independent — and they aren&#x27;t, for a reason that is easy to walk past.</p>
+<p>A single direction in the plane costs one number: an angle. A perpendicular
+<em>pair</em> of directions also costs one number, because once you have fixed the
+first, the second has nowhere left to go. Perpendicularity is what makes the pair
+cheap. So the bill reads:</p>
+<ul>
+<li>two perpendicular input directions — <strong>one</strong> number</li>
+<li>two stretch amounts — <strong>two</strong> numbers</li>
+<li>two perpendicular output directions — <strong>one</strong> number</li>
+</ul>
+<p>Four. Exactly the four you were handed in the first place.</p>
+<p>And that count <em>is</em> the decomposition. Spin the plane so the input pair lies along
+the axes; stretch along the axes by σ₁ and σ₂; spin the result so the axes land
+where the output pair belongs. In symbols, <code>M = U·Σ·Vᵀ</code>, with <code>Vᵀ</code> the first spin,
+<code>Σ</code> the stretch and <code>U</code> the second.</p>
+<p>The panel below has one taken apart: <code>U</code> and <code>Vt</code> are rotations, <code>S</code> is the
+stretch with 3 and 1 in its corners and zeros elsewhere, and <code>C = U·S·Vt</code> is the
+three composed. Warp animates a product one factor at a time, right to left, so
+play applies <code>Vt</code>, then <code>S</code>, then <code>U</code>. Predict the first stage before you press
+it.</p>
+<figure class="embed"><div class="embed-stage" style="height:520px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJVIiwiYyI6WyIwLjYiLCItMC44IiwiMC44IiwiMC42Il19LHsiayI6Im0iLCJuIjoiUyIsImMiOlsiMyIsIjAiLCIwIiwiMSJdfSx7ImsiOiJtIiwibiI6IlZ0IiwiYyI6WyIwLjgiLCIwLjYiLCItMC42IiwiMC44Il19LHsiayI6ImUiLCJzIjoiQyA9IFXCt1PCt1Z0Iiwic2giOnRydWV9LHsiayI6ImUiLCJzIjoiY2lyY2xlKCkiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJzdmQoQykiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOjMsImciOnRydWV9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>Stage one does nothing you can see, which is exactly right — a rotation carries
+the circle onto itself. It is spending its one number lining the input pair up
+with the axes, and you can catch it doing so: scrub to the very start, note that
+the two σ arrows sit at an angle, then scrub to the end of stage one and watch
+them arrive on the horizontal and the vertical. Stage two is the only step that
+changes the shape at all, and it is the simplest stretch there is: one number
+along x, one along y. Stage three spends its one number turning the finished
+ellipse to face the right way.</p>
+<p>Count what you just watched. One angle, two stretches, one angle. Nothing left
+over and nothing missing.</p>
+<p>There is one honest footnote. Those four numbers pin down the ellipse, but not
+quite whether space was turned over on the way: the second spin might also be a
+reflection. That is one extra yes-or-no rather than a fifth number, and it is
+exactly the sign of the determinant. Warp always writes the first spin as a plain
+rotation, so when a flip happens it appears in the second, and the <code>svd</code> row says
+so in as many words.</p>
+<p>So four arbitrary-looking numbers were never arbitrary. They were an angle, two
+lengths, and another angle, written in a coordinate system that hides all three.</p>
+<h2>What it buys you</h2>
+<p>Since the determinant multiplies the two stretches together — det = ±σ₁·σ₂ — it
+cannot tell them apart. Sometimes telling them apart is the whole job.</p>
+<p>The panel below is the same three-step form with the two stretches on sliders.
+Drag <code>s2</code> slowly down towards zero.</p>
+<figure class="embed"><div class="embed-stage" style="height:500px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoibSIsIm4iOiJVIiwiYyI6WyIwLjYiLCItMC44IiwiMC44IiwiMC42Il19LHsiayI6Im0iLCJuIjoiVnQiLCJjIjpbIjAuOCIsIjAuNiIsIi0wLjYiLCIwLjgiXX0seyJrIjoiZSIsInMiOiJzMSA9IDMiLCJzaCI6dHJ1ZSwibW4iOiIwIiwibXgiOiI0In0seyJrIjoiZSIsInMiOiJzMiA9IDAuMiIsInNoIjp0cnVlLCJtbiI6IjAiLCJteCI6IjMifSx7ImsiOiJlIiwicyI6IlMgPSBkaWFnKHMxLCBzMikiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJDID0gVcK3U8K3VnQiLCJzaCI6dHJ1ZX0seyJrIjoiZSIsInMiOiJjaXJjbGUoKSIsInNoIjp0cnVlfSx7ImsiOiJlIiwicyI6InN2ZChDKSIsInNoIjp0cnVlfSx7ImsiOiJlIiwicyI6ImRldChDKSIsInNoIjp0cnVlfSx7ImsiOiJlIiwicyI6ImludihDKSIsInNoIjp0cnVlfV0sImFjdGl2ZSI6NSwiZyI6dHJ1ZX0sImQzIjp7InJvd3MiOlt7ImsiOiJlIiwicyI6IiIsInNoIjp0cnVlfV0sImFjdGl2ZSI6bnVsbH19" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p>Nothing sudden happens anywhere along the way. The matrix simply gets harder and
+harder to undo — watch the numbers inside <code>inv(C)</code> swell as you go — and at the
+bottom the ellipse is a line segment, the whole plane folded onto one dimension,
+<code>det(C)</code> at 0 and <code>inv(C)</code> giving up.</p>
+<p>Now the sharper version. Put <code>s2</code> back near 0.1, then type <code>s1 = 30</code> into its row
+to go past where the slider reaches, and look at <code>det(C)</code>. It reads 3 — the same
+determinant as a perfectly healthy stretch by 3 and 1, because 30 × 0.1 is as
+respectable a 3 as 3 × 1 ever was. The determinant cannot see the difference. σ₂
+reports it immediately, and the ratio σ₁/σ₂, here 300, is called the <em>condition
+number</em>: it is the quantity people who compute with matrices for a living
+actually keep an eye on.</p>
+<p>That is the practical reason for six things rather than one. <em>Is this matrix
+invertible</em> is a yes-or-no question and one number answers it. <em>How badly is this
+matrix going to behave</em> needs the two stretches kept apart.</p>
+<h2>Now it&#x27;s yours</h2>
+<p>A blank copy of Warp. Add a matrix from the <strong>+</strong> menu, then use an expression
+row&#x27;s gear button to drop in <code>circle()</code> and <code>svd( )</code>. If Warp is new to you, the
+<strong>Tutorial</strong> button gives a short tour.</p>
+<p>Some things worth going after:</p>
+<ul>
+<li><strong>Read a matrix you&#x27;ve never seen.</strong> Type any four numbers, then read all six
+things off the <code>svd</code> row. Check yourself: does σ₁ · σ₂ come out equal to
+<code>det(M)</code>, up to sign?</li>
+<li><strong>Find matrices whose input pair and output pair are the same two directions.</strong>
+Try <code>[2 1; 1 3]</code>, then <code>[1 2; 2 1]</code>, then invent your own. What do the ones
+that work have in common? (This family has a name, and it is the reason
+symmetric matrices are so much easier to handle than the rest.)</li>
+<li><strong>Make σ₁ and σ₂ equal.</strong> The ellipse becomes a circle again, so the matrix
+stretches every direction by exactly the same amount. <code>[2 0; 0 2]</code> is the
+obvious one — now find one whose entries aren&#x27;t all 0 and 2.</li>
+<li><strong>Ask <code>eigen</code> and <code>svd</code> about a rotation.</strong> One of them has nothing real to
+report and the other answers 1 and 1. Make sure you can say why each is right.</li>
+<li><strong>Take it to 3D.</strong> Switch modes, type a 3×3 matrix, and graph <code>sphere()</code> with
+<code>svd(M)</code>. The circle becomes a sphere, the ellipse an ellipsoid, and six things
+become nine — three perpendicular directions in, three stretches, three
+perpendicular directions out.</li>
+</ul>
+<figure class="embed"><div class="embed-stage" style="height:560px"><div class="embed-placeholder"><span class="embed-placeholder-mark">▦</span></div></div><figcaption class="embed-caption"><span></span><a href="https://warp.us.com/?tutorial=1#s=eyJ2IjoxLCJtb2RlIjoiMmQiLCJkMiI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9LCJkMyI6eyJyb3dzIjpbeyJrIjoiZSIsInMiOiIiLCJzaCI6dHJ1ZX1dLCJhY3RpdmUiOm51bGx9fQ" target="_blank" rel="noopener noreferrer">Open in Warp ↗</a></figcaption></figure>
+<p class="article-cta"><a href="https://warp.us.com">Open the full sandbox →</a></p></div></article><footer class="article-footer"><a href="/warp-lessons/">← All lessons</a><span>Built on <a href="https://warp.us.com">Warp</a> · see also<!-- --> <a href="https://secantlabs.org/flux/">Flux</a>, for vector fields · from <a href="https://secantlabs.org/">Secant Labs</a></span></footer></div></div>
+  </body>
+</html>
